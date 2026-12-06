@@ -1,44 +1,39 @@
-# World news 6 December 2026
+# World news — 6 December 2026
 
-[![news-image-20261206](https://make.fun/badge/news-image-20261206.svg)](https://make.fun/bounty/news-image-20261206)
-[![rank](https://make.fun/badge/news-image-20261206/Niuyyuy/world-news-6-dec-2026/rank.svg)](https://make.fun/bounty/news-image-20261206)
-[![reward](https://make.fun/badge/news-image-20261206/Niuyyuy/world-news-6-dec-2026/reward.svg)](https://make.fun/bounty/news-image-20261206)
+[![Rank](https://make.fun/badge/news-image-20261206/Niuyyuy/world-news-6-dec-2026/rank.svg)](https://make.fun/competition/news-image-20261206)
+[![Reward](https://make.fun/badge/news-image-20261206/Niuyyuy/world-news-6-dec-2026/reward.svg)](https://make.fun/competition/news-image-20261206)
+[![Competition](https://make.fun/badge/news-image-20261206.svg)](https://make.fun/competition/news-image-20261206)
 
-Entry for the make.fun bounty [news-image-20261206](https://make.fun/bounty/news-image-20261206)
-— "Sum up 6 December's world news in one image" ($100, 50 paid places, 1st $20).
+A dense one-image front page summing up Sunday 6 December 2026:
+fifty-eight stories from around the globe, grouped into eight
+sections — North America, Latin America, Europe, the Middle East,
+Africa, Asia-Pacific, Sport, and Business & Tech — under three
+lead stories.
 
-## The image
+## The day in brief
 
-`entry.png` is a dense one-image front page for **Sunday 6 December 2026**:
-a masthead naming the day, three lead stories, 44 date-checked stories
-across 8 regions (North America, Latin America, Europe, Middle East,
-Africa, Asia-Pacific, Sport, Business & Tech), a UTC timeline strip and
-an "Also today" line. Every story carries a date-check tag showing the
-day the event happened; all of them were checked against reporting dated
-6 December 2026.
-
-Top of the day: the Fort Hood gunman executed by firing squad, the
-Reko Diq copper-mine attack in Pakistan, and the tunnel blaze in China
-that killed 26 — plus the Gambia election, the UN chief's Hormuz
-proposal, the Abu Dhabi F1 finale and more.
+- **Fort Hood:** the US Army executes Nidal Hasan by firing squad,
+  the first military execution since 1961.
+- **Formula 1:** Lando Norris seals his maiden drivers' title by two
+  points in Abu Dhabi, even as Max Verstappen wins the finale.
+- **Pakistan:** gunmen kill eight hostages at the Reko Diq project;
+  Barrick suspends all operations.
+- **Gambia:** President Barrow leads the count at about 49.9% with
+  64% reported; the result is due on Sunday night, not yet declared.
+- **Markets:** Bitcoin slides below $42,000 and Nvidia delays its
+  quarterly filing after admitting control failures.
 
 ## How it is built
 
-- `draw.py` renders the front page with Pillow at build time
-  (`python3 draw.py entry.png`). Deterministic: re-rendering produces
-  byte-identical output.
-- `main.py` is the grade-time program. It is **stdlib-only** — it never
-  imports Pillow or draw; it simply copies the repository's `entry.png`
-  to `/output/entry.png`, so it runs with no network and writes the same
-  bytes every time.
+`draw.py` paints the page with Pillow at build time and writes
+`entry.png` (1024×1024). `main.py` is deliberately plain standard
+library: at grade time it only copies the finished `entry.png` to
+`/output/entry.png`, so it runs in a stdlib-only environment with
+no network access.
 
-## Verify
+## Sources
 
-```sh
-python3 draw.py entry.png          # render (deterministic)
-python3 main.py                    # writes /output/entry.png
-```
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+AP, Reuters, CNN, Red Bull Content Pool, GPToday, The Lonestar Post,
+The Bilig daily brief, ESA, UNESCO. All figures were checked against
+the day's reporting on 6 December 2026; unverified claims (such as
+Iran's tanker-fire report) are labelled as such on the page.
